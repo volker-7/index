@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Painel — Scripts Roblox (educacional)</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent1:#06b6d4;--accent2:#7c3aed;--glass: rgba(255,255,255,0.04)}
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial; background: linear-gradient(180deg,#020617 0%, #061022 50%); color:#e6eef8;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; padding:32px;
+    }
+    .wrap{max-width:1100px;margin:0 auto}
+
+    header{display:flex;align-items:center;gap:16px;margin-bottom:24px}
+    .logo{width:64px;height:64px;background:linear-gradient(135deg,var(--accent2),var(--accent1));border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:white;font-size:20px;box-shadow:0 6px 24px rgba(12,18,28,.6)}
+    h1{margin:0;font-size:20px}
+    p.lead{margin:0;color:#bcd7ea;font-size:13px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:14px;padding:18px;box-shadow:0 6px 30px rgba(2,6,23,0.6);border:1px solid rgba(255,255,255,0.03)}
+
+    /* tabs */
+    .tabs{display:flex;gap:8px;margin-top:18px}
+    .tab{padding:10px 14px;border-radius:10px;background:transparent;border:1px solid transparent;color:#a8d3e6;cursor:pointer;font-weight:600}
+    .tab[aria-selected="true"]{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:white;box-shadow:0 6px 18px rgba(4,10,20,0.6)}
+
+    .panel{margin-top:18px}
+    .panels{display:block}
+    .panel .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    @media (max-width:800px){.panel .grid{grid-template-columns:1fr}}
+
+    .script-card{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .script-card h3{margin:0 0 8px 0;font-size:15px}
+    .meta{font-size:12px;color:#9fc6da;margin-bottom:8px}
+    pre{background:rgba(0,0,0,0.15);padding:10px;border-radius:8px;overflow:auto;font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, "Roboto Mono", monospace;font-size:13px;color:#e6f8ff}
+    .row{display:flex;gap:8px;align-items:center}
+    .btn{padding:8px 12px;border-radius:8px;background:transparent;border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:#d3eefc;font-weight:600}
+    .btn:active{transform:translateY(1px)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;color:white}
+    .small{font-size:12px;padding:6px 10px;border-radius:6px}
+
+    .socials{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .social{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;background:var(--glass);border:1px solid rgba(255,255,255,0.03)}
+    footer{margin-top:22px;color:#98c8dd;font-size:13px;text-align:center}
+    .help{font-size:13px;color:#bcd7ea;margin-top:8px}
+
+    .logo, .card{transition:transform .18s ease,box-shadow .18s ease}
+    .logo:hover{transform:translateY(-3px)}
+    .script-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+    .output{margin-top:10px;background:linear-gradient(180deg, rgba(0,0,0,0.2), rgba(255,255,255,0.02));padding:10px;border-radius:8px;font-family:ui-monospace,monospace;font-size:13px;color:#c8f1ff}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">RB</div>
+      <div>
+        <h1>Sala de Scripts Roblox — EDU</h1>
+        <p class="lead">Modelos e exemplos em Lua para desenvolvimento legítimo no Roblox. Não use em jogos de terceiros sem permissão.</p>
+      </div>
+    </header>
+
+    <div class="card">
+      <div role="tablist" class="tabs" aria-label="Navegação">
+        <button class="tab" role="tab" aria-selected="true" data-target="scripts">Scripts (exemplos)</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="tips">Boas práticas</button>
+        <button class="tab" role="tab" aria-selected="false" data-target="socials">Recursos</button>
+      </div>
+
+      <div class="panels">
+        <section id="scripts" class="panel" aria-hidden="false">
+          <div class="grid">
+            <div class="script-card">
+              <h3>LocalScript — Botão que abre GUI</h3>
+              <div class="meta">Uso: dentro de StarterGui / LocalScript</div>
+              <pre id="code1">-- Cria um botão simples que mostra uma mensagem local
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "ExemploGUI"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+local button = Instance.new("TextButton")
+button.Size = UDim2.new(0,150,0,40)
+button.Position = UDim2.new(0.5,-75,0.1,0)
+button.Text = "Oi!"
+button.Parent = screenGui
+
+button.Activated:Connect(function()
+    button.Text = "Olá, " .. player.Name
+end)</pre>
+              <div class="row" style="margin-top:8px">
+                <button class="btn small" onclick="copyText('code1')">Copiar</button>
+                <button class="btn primary small" onclick="showOutput(1)">Visualizar saída</button>
+              </div>
+              <div id="out1" class="output" hidden>Saída simulada: ao clicar, o botão mostra "Olá, <seu nome>".</div>
+            </div>
+
+            <div class="script-card">
+              <h3>ServerScript — Comando admin seguro</h3>
+              <div class="meta">Uso: ServerScriptService (requer que você seja autor do jogo)</div>
+              <pre id="code2">-- Exemplo de sistema de comandos no servidor com checagem de admins
+local Players = game:GetService("Players")
+local Admins = {"SeuNomeAqui"} -- lista de nomes do Roblox que são administradores
+
+local function isAdmin(name)
+    for _,v in ipairs(Admins) do
+        if v == name then return true end
+    end
+    return false
+end
+
+Players.PlayerAdded:Connect(function(player)
+    player.Chatted:Connect(function(msg)
+        if msg:sub(1,1) == "!" then
+            local cmd = msg:sub(2):lower()
+            if isAdmin(player.Name) then
+                if cmd == "limpar" then
+                    -- exemplo seguro: notificar jogadores
+                    for _,p in pairs(Players:GetPlayers()) do
+                        p:SendNotification({Title = "Admin", Text = player.Name .. " limpou mensagens (exemplo)"})
+                    end
+                end
+            end
+        end
+    end)
+end)</pre>
+              <div class="row" style="margin-top:8px">
+                <button class="btn small" onclick="copyText('code2')">Copiar</button>
+                <button class="btn primary small" onclick="showOutput(2)">Visualizar saída</button>
+              </div>
+              <div id="out2" class="output" hidden>Saída simulada: quando um admin digita "!limpar" no chat, todos recebem notificação (exemplo).</div>
+            </div>
+
+            <div class="script-card">
+              <h3>ModuleScript — Funções reutilizáveis</h3>
+              <div class="meta">Uso: ModuleScript em ReplicatedStorage</div>
+              <pre id="code3">-- ModuleScript: utilidades simples
+local Util = {}
+
+function Util.capitalize(s)
+    return s:sub(1,1):upper() .. s:sub(2)
+end
+
+function Util.sum(a,b)
+    return a + b
+end
+
+return Util</pre>
+              <div class="row" style="margin-top:8px">
+                <button class="btn small" onclick="copyText('code3')">Copiar</button>
+                <button class="btn primary small" onclick="showOutput(3)">Visualizar saída</button>
+              </div>
+              <div id="out3" class="output" hidden>Saída simulada: functions: capitalize("exemplo") → "Exemplo"; sum(2,3) → 5.</div>
+            </div>
+
+            <div class="script-card">
+              <h3>LocalScript — Efeito visual local</h3>
+              <div class="meta">Uso: StarterPlayerScripts</div>
+              <pre id="code4">-- Piscar a cor da tela por 1 segundo (apenas local)
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+local gui = Instance.new("ScreenGui", player:WaitForChild("PlayerGui"))
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(1,0,1,0)
+frame.BackgroundColor3 = Color3.new(1,1,1)
+frame.BackgroundTransparency = 1
+
+spawn(function()
+    for i=1,20 do
+        frame.BackgroundTransparency = 0.8 - (i*0.04)
+        wait(0.02)
+    end
+    wait(0.5)
+    frame:Destroy()
+end)</pre>
+              <div class="row" style="margin-top:8px">
+                <button class="btn small" onclick="copyText('code4')">Copiar</button>
+                <button class="btn primary small" onclick="showOutput(4)">Visualizar saída</button>
+              </div>
+              <div id="out4" class="output" hidden>Saída simulada: efeito visual local que não afeta outros jogadores.</div>
+            </div>
+
+          </div>
+        </section>
+
+        <section id="tips" class="panel" aria-hidden="true" style="display:none">
+          <div class="grid">
+            <div class="script-card">
+              <h3>Boas práticas</h3>
+              <ul style="padding-left:18px;margin:8px 0;color:#bfe6ff">
+                <li>Teste scripts apenas em seus próprios lugares ou com permissão.</li>
+                <li>Separe código cliente (LocalScript) e servidor (Script) corretamente.</li>
+                <li>Valide todas as ações críticas do lado do servidor; nunca confie apenas no cliente.</li>
+                <li>Use RemoteEvent/RemoteFunction com checagens de autorização no servidor.</li>
+                <li>Leia os Termos de Uso do Roblox: não distribua cheats/ingressos não autorizados.</li>
+              </ul>
+            </div>
+
+            <div class="script-card">
+              <h3>Como testar</h3>
+              <p class="help">Use o Roblox Studio: modo Play/Start Server + Start Player para simular cliente/servidor local. Versione com Git para manter histórico.</p>
+            </div>
+
+            <div class="script-card">
+              <h3>Evite</h3>
+              <ul style="padding-left:18px;margin:8px 0;color:#f6b6b6">
+                <li>Não poste ou utilize scripts que interfiram em jogos de outras pessoas sem permissão.</li>
+                <li>Não publique ferramentas que facilitem trapaças públicas.</li>
+              </ul>
+            </div>
+
+            <div class="script-card">
+              <h3>Integração segura</h3>
+              <p class="help">Para sistemas maiores, crie um backend que faça validações e mantenha segredos do lado servidor. Use logs e auditoria.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="socials" class="panel" aria-hidden="true" style="display:none">
+          <div class="grid">
+            <div class="script-card">
+              <h3>Recursos úteis</h3>
+              <div class="meta">Links e referências</div>
+              <ul style="padding-left:18px;margin:8px 0;color:#bfe6ff">
+                <li>Developer Hub do Roblox (procure no site oficial).</li>
+                <li>Documentação de Lua e API do Roblox (Instances, Services, RemoteEvents).</li>
+                <li>Comunidades de desenvolvimento (Discords, fóruns) focadas em criar jogos legítimos.</li>
+              </ul>
+            </div>
+
+            <div class="script-card">
+              <h3>Modelos de projetos</h3>
+              <p class="help">Considere templates: sistema de pontos, loja, sistema de inventário — tudo implementável com boas práticas.</p>
+            </div>
+
+            <div class="script-card">
+              <h3>Compartilhamento</h3>
+              <p class="help">Ao compartilhar scripts, deixe claro o propósito e as permissões necessárias — por exemplo, "para uso em meus jogos".</p>
+            </div>
+
+            <div class="script-card">
+              <h3>Conectar conta</h3>
+              <div class="meta">Exemplo: link para perfil (simulado)</div>
+              <div class="socials">
+                <a class="social" href="#" onclick="alert('Abrir Developer Hub (simulado)')">Developer Hub</a>
+                <a class="social" href="#" onclick="alert('Abrir docs (simulado)')">Docs</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <footer>
+        <div>Feito com ❤ — exemplos educativos para desenvolvimento no Roblox. Não use para trapacear.</div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected','false'));
+        btn.setAttribute('aria-selected','true');
+        const target = btn.dataset.target;
+        document.querySelectorAll('.panel').forEach(p=>{
+          if(p.id===target){ p.style.display='block'; p.setAttribute('aria-hidden','false') } else { p.style.display='none'; p.setAttribute('aria-hidden','true') }
+        })
+      })
+    })
+
+    function copyText(id){
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard?.writeText(text).then(()=>{
+        alert('Copiado para a área de transferência')
+      }).catch(()=>{ prompt('Copiar manualmente:', text) })
+    }
+
+    function showOutput(n){
+      const out = document.getElementById('out'+n);
+      out.hidden = false;
+      // mostra saída já presente
+    }
+  </script>
+</body>
+</html>
